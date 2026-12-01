@@ -1,0 +1,20 @@
+{
+  "name": "jira-gitlab-bridge",
+  "version": "0.1.0",
+  "description": "Outbound-only bridge that syncs GitLab commits, branches, merge requests, pipelines, deployments and feature flags to Jira Cloud",
+  "license": "GPL-3.0-or-later",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tomaskovacik/jira-gitlab-bridge.git"
+  },
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js"
+  }
+}

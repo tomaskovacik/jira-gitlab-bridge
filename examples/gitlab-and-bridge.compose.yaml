@@ -1,0 +1,52 @@
+# Complete example: GitLab CE and the bridge on one private Docker network.
+# Only GitLab publishes ports; the bridge is reachable solely from GitLab.
+#
+# Run from the repository root:
+#   docker compose -f examples/gitlab-and-bridge.compose.yaml up -d
+#
+# Then in GitLab: Admin > Settings > Network > Outbound requests, add `jira-gitlab-bridge`
+# to "Local IP addresses and domain names that hooks and integrations can access".
+
+services:
+  gitlab:
+    image: gitlab/gitlab-ce:latest
+    hostname: gitlab.example.com
+    restart: unless-stopped
+    environment:
+      GITLAB_OMNIBUS_CONFIG: |
+        external_url 'https://gitlab.example.com'
+    ports:
+      - "443:443"
+      - "80:80"
+      - "2222:22"
+    volumes:
+      - gitlab-config:/etc/gitlab
+      - gitlab-logs:/var/log/gitlab
+      - gitlab-data:/var/opt/gitlab
+    shm_size: 256m
+    networks: [gitlab]
+
+  jira-gitlab-bridge:
+    extends:
+      file: ../compose.yaml
+      service: jira-gitlab-bridge
+    depends_on: [gitlab]
+    networks: [gitlab]
+
+networks:
+  gitlab:
+    name: gitlab_default
+
+volumes:
+  gitlab-config:
+  gitlab-logs:
+  gitlab-data:
+  state:
+
+secrets:
+  jira_client_id:
+    file: ../secrets/jira_client_id
+  jira_client_secret:
+    file: ../secrets/jira_client_secret
+  gitlab_webhook_secret:
+    file: ../secrets/gitlab_webhook_secret

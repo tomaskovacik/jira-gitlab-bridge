@@ -1,0 +1,64 @@
+# Runs the bridge next to an existing GitLab container.
+#
+# The bridge joins GitLab's Docker network and publishes no ports: only containers on that
+# network (i.e. GitLab) can reach it, at http://jira-gitlab-bridge:8080/webhook.
+#
+#   cp .env.example .env            # set JIRA_SITE, JIRA_PROJECT_KEYS, GITLAB_NETWORK
+#   ./scripts/create-secrets.sh     # writes ./secrets/* with the right ownership
+#   docker compose up -d
+#
+# For a complete GitLab + bridge example see examples/gitlab-and-bridge.compose.yaml.
+
+services:
+  jira-gitlab-bridge:
+    image: ghcr.io/tomaskovacik/jira-gitlab-bridge:${BRIDGE_VERSION:-latest}
+    build: .
+    container_name: jira-gitlab-bridge
+    restart: unless-stopped
+    environment:
+      JIRA_SITE: ${JIRA_SITE:-}
+      JIRA_CLOUD_ID: ${JIRA_CLOUD_ID:-}
+      JIRA_PROJECT_KEYS: ${JIRA_PROJECT_KEYS:-}
+      GITLAB_ALLOWED_PROJECTS: ${GITLAB_ALLOWED_PROJECTS:-}
+      DRY_RUN: ${DRY_RUN:-false}
+      JIRA_CLIENT_ID_FILE: /run/secrets/jira_client_id
+      JIRA_CLIENT_SECRET_FILE: /run/secrets/jira_client_secret
+      GITLAB_WEBHOOK_SECRET_FILE: /run/secrets/gitlab_webhook_secret
+    secrets:
+      - jira_client_id
+      - jira_client_secret
+      - gitlab_webhook_secret
+    volumes:
+      - state:/data
+    networks:
+      - gitlab
+    user: "65532:65532"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    pids_limit: 64
+    mem_limit: 192m
+    memswap_limit: 192m
+    cpus: 0.5
+    ulimits:
+      nofile: { soft: 1024, hard: 1024 }
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: "3" }
+
+networks:
+  gitlab:
+    external: true
+    name: ${GITLAB_NETWORK:-gitlab_default}
+
+volumes:
+  state:
+
+secrets:
+  jira_client_id:
+    file: ./secrets/jira_client_id
+  jira_client_secret:
+    file: ./secrets/jira_client_secret
+  gitlab_webhook_secret:
+    file: ./secrets/gitlab_webhook_secret
