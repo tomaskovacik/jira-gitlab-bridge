@@ -19,7 +19,7 @@ RUN npm test \
  && chmod -R a-w,a+rX /out/app \
  && chown 65532:65532 /out/data && chmod 700 /out/data
 
-FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:675c532423b908f9e56f9d60a4e62309b63cd2a3175acb90a46b96f7ee68e121
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:8beef58914f2d015cc01f24e8b004761363b7613163049cb7b751eb475cfe5a7
 LABEL org.opencontainers.image.title="jira-gitlab-bridge" \
       org.opencontainers.image.description="Outbound-only bridge that syncs GitLab activity to Jira Cloud" \
       org.opencontainers.image.source="https://github.com/tomaskovacik/jira-gitlab-bridge" \
