@@ -1,6 +1,6 @@
 {
   "name": "jira-gitlab-bridge",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Outbound-only bridge that syncs GitLab commits, branches, merge requests, pipelines, deployments and feature flags to Jira Cloud",
   "license": "GPL-3.0-or-later",
   "repository": {
