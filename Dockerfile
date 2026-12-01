@@ -8,7 +8,7 @@
 #  - Node permission model restricts filesystem access and blocks child processes,
 #    worker threads, native addons and WASI; eval/new Function and __proto__ are disabled
 
-FROM node:22-alpine@sha256:1314fb30ec37592d5845e5a160d522c0e680972aa534549940b8d73bde88481a AS build
+FROM node:24-alpine@sha256:da569d43a16b0fb87cfd57abdbf55e8bf7175a19683ebca4328bbddb68061a4c AS build
 WORKDIR /src
 COPY package.json ./
 COPY src ./src
@@ -19,7 +19,7 @@ RUN npm test \
  && chmod -R a-w,a+rX /out/app \
  && chown 65532:65532 /out/data && chmod 700 /out/data
 
-FROM gcr.io/distroless/nodejs22-debian12:nonroot@sha256:13593b7570658e8477de39e2f4a1dd25db2f836d68a0ba771251572d23bb4f8e
+FROM gcr.io/distroless/nodejs24-debian13:nonroot@sha256:675c532423b908f9e56f9d60a4e62309b63cd2a3175acb90a46b96f7ee68e121
 LABEL org.opencontainers.image.title="jira-gitlab-bridge" \
       org.opencontainers.image.description="Outbound-only bridge that syncs GitLab activity to Jira Cloud" \
       org.opencontainers.image.source="https://github.com/tomaskovacik/jira-gitlab-bridge" \

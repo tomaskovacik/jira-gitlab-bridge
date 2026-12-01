@@ -116,7 +116,7 @@ The `/data` volume keeps a small state file: the issue keys of the last 500 push
 
 | Layer | Measure |
 |---|---|
-| Image | Distroless Node 22 runtime: no shell, package manager or coreutils. Base images and CI actions are pinned by digest and updated by Dependabot. Zero npm dependencies. Tests run in the build stage. Multi-arch images ship with an SBOM and build provenance. |
+| Image | Distroless Node 24 LTS runtime (Debian 13): no shell, package manager or coreutils. Base images and CI actions are pinned by digest and updated by Dependabot. Zero npm dependencies. Tests run in the build stage. Multi-arch images ship with an SBOM and build provenance. |
 | Filesystem | App code is root-owned and read-only. The root filesystem is mounted read-only. The only writable path is the `/data` volume (mode 700). |
 | User | Non-root uid 65532, all Linux capabilities dropped, `no-new-privileges`. |
 | Node runtime | The `--permission` model limits reads to `/app`, `/data`, `/run/secrets` and `/certs`, and writes to `/data`. It blocks child processes, worker threads, native addons and WASI. `eval`/`new Function` are disabled. `__proto__` access throws. The heap is capped. |
@@ -137,7 +137,7 @@ The `/data` volume keeps a small state file: the issue keys of the last 500 push
 
 ## Development
 
-The project needs Node.js 22 and has no npm dependencies.
+The project needs Node.js 24 and has no npm dependencies.
 
 ```bash
 npm test
